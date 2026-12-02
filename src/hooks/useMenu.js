@@ -39,6 +39,10 @@ import { loadSnapshot, mergeLive } from "../lib/menuSnapshot.js";
 // cap; narrowing keeps the answer small and complete. Ids go in batches so the URL stays
 // short (a uuid is ~38 chars; 100 per request is ~4 KB).
 const ID_BATCH = 100;
+const MODIFIER_BATCH = 25;
+// PostgREST's max-rows: the most one request returns. Same value as MAX_ROWS in
+// lib/menuSnapshot.js and PAGE in scripts/snapshot-menu.mjs.
+const PAGE = 1000;
 
 async function fetchRawFromSupabase(signal) {
   // `signal` aborts every request at once (revalidation deadline / unmount, see useMenu).
@@ -52,11 +56,28 @@ async function fetchRawFromSupabase(signal) {
     }
     return r?.data ?? null;
   };
-  const inBatches = async (ids, run) => {
+  // One batch, read to the end. PostgREST returns at most PAGE rows per request and says
+  // nothing when it stops there, so a batch that fills a page is read again from the next
+  // offset until a short page comes back. Needs a TOTAL order (see ORDER_* below), or rows
+  // repeat or go missing across pages. This is what keeps a cut-off list from reaching
+  // mergeLive: menu_modifiers passed 1000 rows (1443 on 2026-12-02) and was being capped.
+  const readAll = async (makeQuery) => {
+    const out = [];
+    for (let from = 0; ; from += PAGE) {
+      const page = rows(await abortable(makeQuery().range(from, from + PAGE - 1)));
+      if (page == null) return null;
+      out.push(...page);
+      if (page.length < PAGE) return out;
+    }
+  };
+  // Batches run in parallel; each is read to the end.
+  const inBatches = async (ids, size, makeQuery) => {
     const parts = [];
-    for (let i = 0; i < ids.length; i += ID_BATCH) parts.push(run(ids.slice(i, i + ID_BATCH)));
-    const results = await Promise.all(parts);
-    const all = results.map(rows);
+    for (let i = 0; i < ids.length; i += size) {
+      const chunk = ids.slice(i, i + size);
+      parts.push(readAll(() => makeQuery(chunk)));
+    }
+    const all = await Promise.all(parts);
     return all.some((r) => r == null) ? null : all.flat();
   };
 
@@ -108,16 +129,21 @@ async function fetchRawFromSupabase(signal) {
   if (dishes?.length) {
     const ids = dishes.map((d) => d.id);
     [tags, modifiers] = await Promise.all([
-      inBatches(ids, (chunk) =>
-        abortable(supabase
+      inBatches(ids, ID_BATCH, (chunk) =>
+        supabase
           .from("nomenclature_tags")
           .select("nomenclature_id, tags(slug, name, tag_group, color)")
-          .in("nomenclature_id", chunk))),
-      inBatches(ids, (chunk) =>
-        abortable(supabase
+          .in("nomenclature_id", chunk)
+          .order("nomenclature_id").order("tag_id")),
+      // Smaller batches for modifiers: ~17 rows per dish on average but smoothies and
+      // build-your-own carry dozens, so 25 dishes keeps a batch well under one page and
+      // the batches run side by side instead of paging one after another.
+      inBatches(ids, MODIFIER_BATCH, (chunk) =>
+        supabase
           .from("menu_modifiers")
           .select("dish_id, group_name, group_sort, group_min_select, group_max_select, option_name, option_emoji, price_delta, is_default, sort_order, calories, protein, carbs, fat, option_image_url")
-          .in("dish_id", chunk))),
+          .in("dish_id", chunk)
+          .order("dish_id").order("group_sort").order("group_name").order("sort_order").order("option_name")),
     ]);
   }
 

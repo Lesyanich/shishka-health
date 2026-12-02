@@ -139,7 +139,13 @@ export function filterToDishes(raw) {
 export function mergeLive(snap, live, lang) {
   const kept = [];
   const out = {};
-  const ok = (k, rows) => Array.isArray(rows) && rows.length >= MIN_ROWS[k] && rows.length < MAX_ROWS;
+  // "Exactly max-rows" is read as truncated — but only for resources fetched in ONE
+  // request. Tags and modifiers are read page by page to the end (useMenu.js readAll),
+  // so they can legitimately pass 1000 rows; modifiers did (1443, 2026-12-02), and this
+  // check then rejected every live menu, so guests only ever saw the build snapshot.
+  const PAGED = new Set(["tags", "modifiers"]);
+  const ok = (k, rows) =>
+    Array.isArray(rows) && rows.length >= MIN_ROWS[k] && (PAGED.has(k) || rows.length < MAX_ROWS);
 
   const liveTr = live?.translations;
   const trOk = lang === "en" || (Array.isArray(liveTr) && liveTr.length >= MIN_TRANSLATIONS && liveTr.length < MAX_ROWS);

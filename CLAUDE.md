@@ -42,9 +42,11 @@ SF Pro / Albert Sans · "from the SOIL to the SOUL".
 ## Menu data: snapshot first, then live
 `npm run build` bakes `public/menu-snapshot.json` (scripts/snapshot-menu.mjs). The browser paints
 that snapshot, then refreshes from Supabase through the `/sb` proxy and swaps in live data
-(`REVALIDATE_TIMEOUT_MS`, src/hooks/useMenu.js). From Phuket that refresh takes ~4 s — the
-proxy hop, not the query — so the deadline is 12 s (it was 4 s until 2026-12-02 and aborted
-every load, MC 2f22098c). A DB edit (price, photo, `is_featured`, availability) shows on the
+(`REVALIDATE_TIMEOUT_MS`, src/hooks/useMenu.js). Two things kept guests on the snapshot until
+2026-12-02 (MC 2f22098c): `menu_modifiers` passed PostgREST's 1000-row cap (1443 rows), so the
+live list came back cut off and was rejected as truncated; and the 4 s deadline was tighter than
+the ~4 s trip from Phuket (the `/sb` proxy hop — the query runs in 2 ms). Tags and modifiers are
+now read in parallel batches, each paged to the end, and the deadline is 12 s. A DB edit (price, photo, `is_featured`, availability) shows on the
 guest's next page load. Check `window.__SHISHKA_MENU_SOURCE__`: `live` = refreshed,
 `snapshot` = still on the build copy.
 
