@@ -348,9 +348,15 @@ function buildMenu(raw) {
 // resource keeps its snapshot rows. Only when NO snapshot exists (vite dev, or a
 // deployment predating the snapshot) does the old behaviour apply: 3 attempts x 8 s,
 // then the "menu is temporarily unavailable" state.
-// 4 s, not 3: the live fetch is now two sequential round trips (dishes, then the tags and
-// modifiers of exactly those dishes). Measured ~0.9 s + ~0.6 s through a cold local proxy.
-const REVALIDATE_TIMEOUT_MS = 4000;
+// 12 s (was 4 s). The live fetch is two sequential round trips (dishes, then the tags
+// and modifiers of exactly those dishes). Measured in production from Phuket on
+// 2026-12-02 through the /sb proxy: menu_public 3.35 s (the query itself runs in 2 ms —
+// the time is the proxy hop), then tags + modifiers 0.65 s — ~4.0 s total, so a 4 s
+// deadline aborted EVERY load and guests only ever saw the build-time snapshot: an admin
+// edit (price, photo, availability, is_featured) waited for the next deploy (MC 2f22098c).
+// The deadline costs the guest nothing — the snapshot is already on screen while this
+// runs — so it is sized for the slow trip with ~3x headroom, not for speed.
+const REVALIDATE_TIMEOUT_MS = 12000;
 const NO_SNAPSHOT_TIMEOUT_MS = 8000;
 
 /** One bounded live fetch -> raw rows (null per failed resource). Rejects on timeout/abort. */
