@@ -168,6 +168,7 @@ function DishCardNext({
           highProtein && !tile && !showcase && <span className="shk-dish__hp">{t("dish.highProtein")}</span>
         )}
         {soldOut && <span className="shk-dish__soldout">{t("dish.soldOut")}</span>}
+        {comingSoon && !soldOut && <span className="shk-dish__soon">{t("badge.comingSoon")}</span>}
 
         {/* The round "+" rides on the photo (compact only). Sibling of the open
             button, never its child, and layered above the stretched hit area so
