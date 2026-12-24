@@ -56,7 +56,7 @@ export function assignSectionIds(sections) {
   rename. `KP-FIN-SDR` is the same handle contracts/menu-contract.json already
   keys the free-sauce pool on.
 */
-const DIP_CODES = /^KP-FIN-(SDR|BRC)/;
+const DIP_CODES = /^KP-FIN-(SDR|BRC|XTR)/;
 
 /*
   grid (2 up on mobile, 3 up on desktop) or list (one row per dish)?
@@ -114,14 +114,19 @@ export function hasSubcategories(subs, sectionId) {
   the fallback ids in lib/menuGroups.js stop resolving, every section falls into
   that bucket, and the menu must still be a menu.
 */
-export function buildSections(groups, categories, dishes) {
+export function buildSections(groups, categories, dishes, repeats) {
   const byId = new Map((categories ?? []).map((c) => [c.id, c]));
   const out = [];
   for (const g of groups ?? []) {
     for (const id of g.sections) {
       const cat = byId.get(id);
       if (!cat) continue;
-      const items = (dishes ?? []).filter((d) => (d.section_id ?? d.category_id) === id);
+      // A section may also list dishes that live elsewhere (the fries and hash
+      // brown sit with the wraps AND under Extras): `site_content.section_repeats`.
+      const again = repeats?.[id] ?? [];
+      const items = (dishes ?? []).filter(
+        (d) => (d.section_id ?? d.category_id) === id || again.includes(d.product_code),
+      );
       if (items.length === 0) continue;
       out.push({
         id,
