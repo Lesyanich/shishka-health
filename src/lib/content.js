@@ -102,6 +102,8 @@ export function mergeContent(rows) {
     cta: { ...DEFAULT_CONTENT.cta },
     sectionIntros: { ...DEFAULT_CONTENT.sectionIntros },
     menu_groups: { ...DEFAULT_CONTENT.menu_groups },
+    // { "<section id>": ["<product_code>", …] } — dishes listed again there.
+    section_repeats: {},
   };
   for (const row of rows ?? []) {
     if (out[row?.key] && row.data && typeof row.data === "object") {

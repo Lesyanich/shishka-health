@@ -55,8 +55,8 @@ export default function App() {
   // Diet selection first, then the quick filter over what is left. `view.sections` is the one list the page, the rail and the nav share,
   // and `view.shown` is the number a guest can see without opening anything.
   const sections = useMemo(
-    () => buildSections(data?.groups, data?.categories, filtered),
-    [data?.groups, data?.categories, filtered],
+    () => buildSections(data?.groups, data?.categories, filtered, data?.content?.section_repeats),
+    [data?.groups, data?.categories, filtered, data?.content],
   );
   const view = useMemo(() => applyQuickFilters(sections, quick), [sections, quick]);
 
