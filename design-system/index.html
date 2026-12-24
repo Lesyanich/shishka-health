@@ -488,11 +488,12 @@ tabular-nums but NOT .shk-data: the brand sets the seal in the sans display face
           <div class="shk-dish__media">
             <img class="shk-dish__img" loading="lazy" alt="Real Mexican Bowl" src="https://qcqgtcsjoacuktcewpvo.supabase.co/storage/v1/object/public/nomenclature-photos/3dc7416d-6a99-451e-aa78-2738b1cb7ee2/menu-1UwCUxSbS0jAf00vTo5mgetKAz6r0qhCV.webp?v=1782014581638" />
             <span class="shk-kseal shk-dish__seal" style="width:62px;height:62px;font-size:16.99px" role="img" aria-label="295 kcal"><svg class="shk-kseal__ring" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#shk-kseal-edge" /></svg><span class="shk-kseal__stack" aria-hidden="true"><span class="shk-kseal__num">295</span><span class="shk-kseal__unit">kcal</span></span></span>
+            <span class="shk-dish__soon">Coming soon</span>
           </div>
           <div class="shk-dish__head"><h3 class="shk-dish__name"><button type="button" class="shk-dish__open">Real Mexican Bowl</button></h3><span class="shk-dish__price">฿190</span></div>
         </article>
       </div>
-      <div class="ds-recipe">default · in-cart (is-added, "+" → check, aria-pressed) · unavailable (is-soldout, photo 50%, name stays readable) · coming-soon (is-coming-soon, 0.78)</div>
+      <div class="ds-recipe">default · in-cart (is-added, "+" → check, aria-pressed) · unavailable (is-soldout, photo 50%, name stays readable) · coming-soon (is-coming-soon, 0.78 + bottom strip .shk-dish__soon)</div>
 
       <div class="ds-sub">Name in the guest's language — a gloss under the English name</div>
       <p class="ds-lead">On <code>/ru</code>, <code>/th</code>, <code>/ar</code> the English name stays primary — bold, in the card, the dialog, the cart and on the till — and the translation sits under it as <code>.shk-dish__sub</code> (12.5&nbsp;px, regular, <code>--text-muted</code>; 14&nbsp;px on <code>grid-full</code>). It is a sibling of the heading inside <code>.shk-dish__titles</code>, so the open button's accessible name stays the English one. Never replace the English name: the cashier reads it off the order. In the dialog the same pair is <code>.shk-dlg__titles</code> / <code>.shk-dlg__sub</code>.</p>
