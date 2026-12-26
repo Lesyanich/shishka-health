@@ -180,3 +180,18 @@ export const BoneIcon = (p) => (
     <path d="M17 10c1.5 0 3-1 3-3a2.5 2.5 0 0 0-4.6-1.4A2.5 2.5 0 0 0 11 7c0 .7.3 1.3.7 1.8L8.8 11.7C8.3 11.3 7.7 11 7 11a2.5 2.5 0 0 0-2.4 3.4A2.5 2.5 0 0 0 7 19c2 0 3-1.5 3-3 0-.7-.3-1.3-.7-1.8l2.9-2.9c.5.4 1.1.7 1.8.7Z" />
   </Svg>
 );
+
+/* Chat apps the order can be sent to. */
+export const LineIcon = (p) => (
+  <Svg {...p}>
+    <path d="M12 3.5c5 0 9 3.1 9 7 0 4.3-5.2 7.6-9 10v-3c-5 0-9-3.1-9-7s4-7 9-7Z" />
+    <path d="M7 9v3.2h1.8M11 9v3.2M13.3 12.2V9l2.4 3.2V9" strokeWidth="1.6" />
+  </Svg>
+);
+/* A speech bubble with a handset, so guests recognise it. */
+export const WhatsAppIcon = (p) => (
+  <Svg {...p}>
+    <path d="M3 21l1.7-5A9 9 0 1 1 8 19.4Z" />
+    <path d="M9 8.2c-.6 3.4 3.4 7.4 6.8 6.8.6-.1.9-1 .6-1.5l-1.5-1-1.2.9a5 5 0 0 1-2.1-2.1l.9-1.2-1-1.5c-.5-.3-2.4-.9-2.5-.4Z" />
+  </Svg>
+);

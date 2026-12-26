@@ -161,6 +161,11 @@ export default {
   "cart.total": "รวมทั้งหมด",
   "cart.payNote": "ชำระเงินที่เคาน์เตอร์ ไม่มีการชำระออนไลน์ กรุณาแสดงยอดนี้ให้ทีมงาน",
   "cart.payNoteWithNote": "ชำระเงินที่เคาน์เตอร์ ไม่มีการชำระออนไลน์ กรุณาแสดงยอดนี้พร้อมหมายเหตุให้ทีมงาน",
+  "cart.whatsapp": "ส่งทาง WhatsApp",
+  "cart.sendOn": "ส่งออเดอร์ทาง",
+  "cart.sendHint": "เปิดแชตพร้อมรายการสั่งของคุณ จะยังไม่ส่งจนกว่าคุณจะกดส่ง",
+  "cart.dropped": "บางรายการในออเดอร์ไม่มีจำหน่ายแล้ว เราจึงนำออกให้",
+  "build.optional": "ไม่บังคับ",
   "cart.clear": "ล้างออเดอร์",
 
   // Menu redesign (PRs #68-#79): these keys reached en.js and ru.js but not this file, so the
@@ -211,7 +216,6 @@ export default {
   "visit.directions": "ดูเส้นทาง",
   "order.empty": "ออเดอร์ของคุณ · ว่าง",
   "order.filled.other": "{n} รายการ · {total}",
-  "cart.showAtCounter": "แสดงที่เคาน์เตอร์",
   "cart.emptyHint": "ยังไม่มีรายการ กด + ที่เมนูไหนก็ได้ แล้วแสดงรายการนี้ที่เคาน์เตอร์ — เราทำสดใหม่ทุกจาน",
   "sheet.qty": "จำนวน",
   "sheet.fewer": "ลด",

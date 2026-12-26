@@ -25,7 +25,7 @@ export function isHighProtein(protein) {
 /*
   Seafood.
 
-  TRUE means "this dish carries a seafood allergen tag". It does NOT mean the
+  TRUE means "this dish is known to contain seafood, or offers it as its protein". It does NOT mean the
   rest of the menu is seafood-free, and this helper must not be used as if it
   did: 8 of 81 live dishes carry `allergen-fish` or `allergen-shellfish`, there
   is no crustacean tag in the data at all, and `fn_dish_allergen_status` reports
@@ -44,8 +44,31 @@ const SEAFOOD_ALLERGENS = new Set([
   "allergen-mollusc",
 ]);
 
+/*
+  The tags alone missed half the seafood: on 2026-12-26 two shrimp dishes and both
+  bowls with a shrimp or crab protein carried no seafood tag. So the dish's own
+  English words count too, and so do the options of a REQUIRED protein group.
+  "Caesar" is a seafood word because our Caesar dressing is made with anchovy.
+  Optional extras do not count: nearly every dish can have shrimp added.
+
+  Still positive only. A miss here means "not listed", never "free of".
+*/
+const SEAFOOD_WORDS = /\b(shrimps?|prawns?|crab|fish|salmon|tuna|anchov(?:y|ies)|squid|seafood|caesar)\b/i;
+
+export function detectSeafood({ allergens = [], texts = [], modifierGroups = [] }) {
+  return (
+    allergens.some((slug) => SEAFOOD_ALLERGENS.has(slug)) ||
+    texts.some((s) => SEAFOOD_WORDS.test(s ?? "")) ||
+    modifierGroups.some(
+      (g) => (g.minSelect ?? 0) > 0 && /protein/i.test(g.name) &&
+        g.options.some((o) => SEAFOOD_WORDS.test(o.name)),
+    )
+  );
+}
+
+// Computed once from the English rows in hooks/useMenu.js, before translation.
 export function isSeafood(dish) {
-  return (dish?.allergens ?? []).some((slug) => SEAFOOD_ALLERGENS.has(slug));
+  return dish?.seafood ?? detectSeafood({ allergens: dish?.allergens });
 }
 
 /*
@@ -85,6 +108,19 @@ export function minPrice(items) {
     if (min == null || p < min) min = p;
   }
   return min;
+}
+
+/*
+  The section header's "from ฿…": the cheapest thing the section is ABOUT. Sides
+  parked in a section ("Make it a meal" under Wraps) do not count, or a hash brown
+  makes it read "Wraps from ฿45" when the cheapest wrap is ฿120. Matched on
+  `category_code`, like the dips rule in lib/menuSections.js.
+*/
+const SIDE_CODES = /^KP-FIN-WRP-MEAL/;
+
+export function sectionFromPrice(items) {
+  const mains = (items ?? []).filter((d) => !SIDE_CODES.test(d?.category_code ?? ""));
+  return minPrice(mains.length > 0 ? mains : items);
 }
 
 // Counts are no longer shown to the guest (SPEC §2: they are volatile and a

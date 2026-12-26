@@ -97,7 +97,7 @@ export function selectedNutrition(groups = [], selected = new Set()) {
 }
 
 /**
- * Flat list of the currently selected options — {group, name, nameEn, priceDelta} — for
+ * Flat list of the currently selected options — {group, groupEn, name, nameEn, priceDelta} — for
  * carrying a configured build into the cart / counter ticket. Ordered by group
  * then option, matching the builder layout.
  */
@@ -108,6 +108,8 @@ export function selectedOptionsList(groups = [], selected = new Set()) {
       if (selected.has(`${gi}:${oi}`)) {
         out.push({
           group: g.name,
+          // English group name: how a stored order finds this option again.
+          groupEn: g.name_en ?? g.name,
           name: o.name,
           // English original for the counter (see Cart.jsx); equals name in EN.
           nameEn: o.name_en ?? o.name,

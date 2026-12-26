@@ -44,6 +44,13 @@ export default function App() {
   const [quick, setQuick] = useState(null);
 
   const dishes = data?.dishes ?? [];
+
+  // An order restored from an earlier visit is re-priced against the menu that
+  // just landed; only live data may drop a line (lib/orderStore.js).
+  const { syncWithMenu } = cart;
+  useEffect(() => {
+    if (data?.dishes?.length) syncWithMenu(data.dishes, window.__SHISHKA_MENU_SOURCE__ === "live");
+  }, [data, syncWithMenu]);
   // Slugs and the `?dish=` lookup deliberately use the UNFILTERED list: a shared
   // link to a dish must keep opening it whatever the recipient's filters are.
   const slugs = useMemo(() => assignDishSlugs(dishes), [dishes]);

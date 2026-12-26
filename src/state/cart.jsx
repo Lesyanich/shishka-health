@@ -1,4 +1,5 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { readOrder, syncLines, writeOrder } from "../lib/orderStore.js";
 
 /*
   Lightweight order builder for the showcase site. No payment — guests assemble
@@ -17,7 +18,24 @@ const newId = () =>
     : `line-${Date.now()}-${Math.round(Math.random() * 1e6)}`;
 
 export function CartProvider({ children }) {
-  const [lines, setLines] = useState([]);
+  // Read once, on the first render, so the order is there in the first frame.
+  const [stored] = useState(readOrder);
+  const [lines, setLines] = useState(stored.lines);
+  const [note, setNote] = useState(stored.note);
+  // True when a stored dish had to be dropped because it is off the menu now.
+  const [dropped, setDropped] = useState(false);
+
+  useEffect(() => writeOrder({ lines, note }), [lines, note]);
+
+  // Called by App whenever menu data lands (snapshot first, then live).
+  const syncWithMenu = useCallback((dishes, live) => {
+    setLines((prev) => {
+      if (prev.length === 0) return prev;
+      const next = syncLines(prev, dishes, live);
+      if (next.dropped > 0) setDropped(true);
+      return next.lines;
+    });
+  }, []);
 
   const api = useMemo(() => {
     // Plain dishes stack by id (but never merge into a configured line).
@@ -62,7 +80,11 @@ export function CartProvider({ children }) {
       setLines((prev) => prev.flatMap((l) => (l.id !== id ? [l] : qty <= 0 ? [] : [{ ...l, qty }])));
 
     const remove = (id) => setLines((prev) => prev.filter((l) => l.id !== id));
-    const clear = () => setLines([]);
+    const clear = () => {
+      setLines([]);
+      setNote("");
+      setDropped(false);
+    };
 
     // Bundles + configured dishes carry an explicit unit price; plain dishes use
     // the dish's base price.
@@ -77,8 +99,8 @@ export function CartProvider({ children }) {
       else if (l.dish) addedIds.add(l.dish.id);
     }
 
-    return { lines, count, total, addedIds, lineTotal, addDish, addConfiguredDish, addBundle, setQty, remove, clear };
-  }, [lines]);
+    return { lines, note, setNote, dropped, syncWithMenu, count, total, addedIds, lineTotal, addDish, addConfiguredDish, addBundle, setQty, remove, clear };
+  }, [lines, note, dropped, syncWithMenu]);
 
   return <CartContext.Provider value={api}>{children}</CartContext.Provider>;
 }

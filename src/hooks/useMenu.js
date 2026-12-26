@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { detectSeafood } from "../lib/dishFacts.js";
 import { supabase, hasSupabase, canRealtime } from "../lib/supabase.js";
 import { MOCK_DATA } from "../lib/mockData.js";
 import { DEFAULT_CONTENT, mergeContent, writeCachedContent } from "../lib/content.js";
@@ -328,6 +329,11 @@ function buildMenu(raw) {
       subcategory_sort: subSort,
       diets,
       allergens,
+      seafood: detectSeafood({
+        allergens,
+        texts: [d.name, d.customer_short_name, d.customer_description, d.customer_ingredients],
+        modifierGroups,
+      }),
       tags: allTags,
       badges,
     };

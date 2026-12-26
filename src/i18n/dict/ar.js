@@ -174,6 +174,11 @@ export default {
   "cart.total": "الإجمالي",
   "cart.payNote": "الدفع عند الكاشير — لا يوجد دفع إلكتروني. اعرض هذا الإجمالي على فريقنا.",
   "cart.payNoteWithNote": "الدفع عند الكاشير — لا يوجد دفع إلكتروني. اعرض هذا الإجمالي والملاحظة على فريقنا.",
+  "cart.whatsapp": "أرسل عبر WhatsApp",
+  "cart.sendOn": "أرسل طلبك عبر",
+  "cart.sendHint": "تفتح المحادثة ونص طلبك جاهز. لا يُرسل شيء حتى تضغط على إرسال.",
+  "cart.dropped": "لم يعد جزء من طلبك متوفرًا، لذلك أزلناه.",
+  "build.optional": "اختياري",
   "cart.clear": "مسح الطلب",
 
   // Menu redesign (PRs #68-#79): these keys reached en.js and ru.js but not this file, so the
@@ -230,7 +235,6 @@ export default {
   "order.filled.few": "{n} أصناف · {total}",
   "order.filled.many": "{n} صنفًا · {total}",
   "order.filled.other": "{n} صنف · {total}",
-  "cart.showAtCounter": "اعرضه عند الكاشير",
   "cart.emptyHint": "لا شيء هنا بعد. اضغط + على أي طبق، ثم اعرض هذه القائمة عند الكاشير — نحضّره طازجًا.",
   "sheet.qty": "الكمية",
   "sheet.fewer": "أقل",

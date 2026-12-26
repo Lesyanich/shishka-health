@@ -2,6 +2,11 @@ import { useState, useMemo, useEffect } from "react";
 import { requiredAddOnFloor, selectedNutrition, selectedOptionsList } from "../../lib/modifiers.js";
 import { t, tp } from "../../i18n/index.js";
 
+// Pick at most one, and none is fine. A group with a default (milk, bread) is not
+// one of these: something is always served, so its pick is swapped, not removed.
+const isOptionalSingle = (g) =>
+  g?.maxSelect === 1 && (g.minSelect ?? 0) === 0 && !g.options.some((o) => o.isDefault);
+
 // Interactive "build your own" panel. Toggle options, see a live total.
 // A group can be REQUIRED (minSelect > 0) and/or CAPPED (maxSelect): e.g.
 // "Pick Fruits" needs 2 and allows at most 4. Nothing is pre-selected — the
@@ -36,9 +41,14 @@ export function ModifierBuilder({ basePrice = 0, currency = "฿", groups = [], 
       // replaces the group's current pick instead of stacking. A required
       // radio can't be emptied, so re-clicking the active option is a no-op.
       // (e.g. a dip's "Served with bread": buns / crackers / no bread.)
+      // An OPTIONAL one (the wrap combo) can: a second tap takes it off again.
       if (max === 1) {
-        if (prev.has(key)) return prev;
         const next = new Set(prev);
+        if (prev.has(key)) {
+          if (!isOptionalSingle(g)) return prev;
+          next.delete(key);
+          return next;
+        }
         g.options.forEach((_, k) => next.delete(`${gi}:${k}`));
         next.add(key);
         return next;
@@ -126,11 +136,15 @@ export function ModifierBuilder({ basePrice = 0, currency = "฿", groups = [], 
         const max = g.maxSelect ?? null;
         // A single-choice group renders as a radio (clicking replaces the pick),
         // so its options are never "blocked" at the cap.
-        const isRadio = max === 1;
-        const atMax = !isRadio && max != null && groupCount(selected, gi) >= max;
+        // An optional single choice still replaces, but can be tapped off, so it is
+        // a toggle button to a screen reader and always shows its plain price.
+        const isSingle = max === 1;
+        const isRadio = isSingle && !isOptionalSingle(g);
+        const atMax = !isSingle && max != null && groupCount(selected, gi) >= max;
         const selDelta = isRadio ? selectedDelta(gi) : 0;
         const req = isRadio
           ? t("build.chooseOne")
+          : isSingle ? t("build.optional")
           : min > 0 && max != null ? t("build.pickRange", { min, max })
           : min > 0 ? t("build.pickAtLeast", { min })
           : max != null ? t("build.pickUpTo", { max })

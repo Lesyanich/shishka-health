@@ -21,5 +21,10 @@ export const VENUE = {
   street: "31/33 Moo 1, Tops Daily Soi Naya 2, Unit R01",
   locality: "Rawai, Phuket",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=SHiSHKA+Healthy+Kitchen+Rawai+Phuket",
+  // The phone on our Google Maps listing (095 696 9059), in wa.me form. Same
+  // number as NAP.phone in scripts/aeo-prerender.mjs: if one changes, change both.
+  whatsapp: "66956969059",
+  // LINE Official Account ID, with its "@". Empty hides the LINE button.
+  lineId: "",
   instagram: "https://www.instagram.com/shishka_healthy_kitchen",
 };

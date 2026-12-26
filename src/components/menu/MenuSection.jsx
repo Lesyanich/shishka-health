@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CategoryTabs } from "../filters/CategoryTabs.jsx";
 import { DishCard } from "./DishCard.jsx";
 import { subcategoriesOf, hasSubcategories } from "../../lib/menuSections.js";
-import { minPrice, isHighProtein, cardPrice } from "../../lib/dishFacts.js";
+import { sectionFromPrice, isHighProtein, cardPrice } from "../../lib/dishFacts.js";
 import { ChevronDownIcon } from "../Icons.jsx";
 import { t } from "../../i18n/index.js";
 
@@ -65,7 +65,7 @@ export function MenuSection({ section, domId, wide, addedIds, onOpen, onQuickAdd
   const sub = subs.some((s) => s.id === selectedSub) ? selectedSub : ALL;
   const shown = tabbed && sub !== ALL ? (subs.find((s) => s.id === sub)?.items ?? []) : rest;
 
-  const from = minPrice(section.items);
+  const from = sectionFromPrice(section.items);
   const panelId = `panel-${domId}`;
   const bodyId = `body-${domId}`;
   const variant = showcase ? "tile" : section.layout === "list" ? "list-row" : wide ? "grid-full" : "grid-compact";

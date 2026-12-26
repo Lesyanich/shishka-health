@@ -174,6 +174,11 @@ export default {
   "cart.total": "Итого",
   "cart.payNote": "Оплата на кассе — онлайн-оплаты нет. Покажите этот итог нашей команде.",
   "cart.payNoteWithNote": "Оплата на кассе — онлайн-оплаты нет. Покажите этот итог и комментарий нашей команде.",
+  "cart.whatsapp": "Отправить в WhatsApp",
+  "cart.sendOn": "Отправить заказ в",
+  "cart.sendHint": "Откроется чат с готовым текстом заказа. Он уйдёт только после того, как вы нажмёте «Отправить».",
+  "cart.dropped": "Часть заказа сейчас недоступна, мы убрали её из списка.",
+  "build.optional": "по желанию",
   "cart.clear": "Очистить заказ",
 
   // Menu redesign (PR 2 / PR 3 / #74). Russian by the main session for the CEO
@@ -219,7 +224,6 @@ export default {
   "order.filled.few": "{n} позиции · {total}",
   "order.filled.many": "{n} позиций · {total}",
   "order.filled.other": "{n} позиции · {total}",
-  "cart.showAtCounter": "Покажите на кассе",
   "cart.emptyHint": "Здесь пока пусто. Нажмите «+» у любого блюда, затем покажите этот список на кассе — мы приготовим всё свежим.",
   "sheet.fewer": "Меньше",
   "sheet.more": "Больше",
