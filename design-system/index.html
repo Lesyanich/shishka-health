@@ -579,13 +579,13 @@ tile: square cover photo, name + price centred, 36px "+" top-right with an invis
     <section class="ds-section" id="menu">
       <div class="ds-h">Menu page <span style="font-size:var(--text-sm);color:var(--accent)">menu redesign · mounted</span></div>
       <p class="ds-lead">The page the redesign is about (<code>SPEC.md</code> §3 mobile, §4 desktop): header, lede, the sticky nav in <strong>both</strong> placements, group eyebrows, sections and Visit us. One family, <code>shk-menu</code>; the cards, seals, tabs and chips inside it are the PR 2 primitives above, unchanged.</p>
-      <p class="ds-lead"><strong>Why it looks like this.</strong> On the live site at 375px the first dish photograph sat at <strong>910px</strong> — 1.1 screens down, past a logo, a slogan and a stock photo of the salad bar. <code>Hero</code> is gone, the header is 64px and not sticky, and the menu starts under it. The page is ~10 700px (≈13 phone screens), which is why the rail is load-bearing rather than decoration.</p>
+      <p class="ds-lead"><strong>Why it looks like this.</strong> On the live site at 375px the first dish photograph sat at <strong>910px</strong> — 1.1 screens down, past a logo, a slogan and a stock photo of the salad bar. <code>Hero</code> is gone, the header is 72px (112px on desktop, logo 80px, capped and centred with the page grid) and not sticky, and the menu starts under it. The page is ~10 700px (≈13 phone screens), which is why the rail is load-bearing rather than decoration.</p>
       <p class="ds-lead"><strong>The nav is one module in two placements.</strong> <code>hooks/useScrollSpy.js</code> — an <code>IntersectionObserver</code> with <code>rootMargin: "-30% 0px -69% 0px"</code>, never a scroll listener. That shrinks the root to a band 1% of the viewport tall sitting on the 30% line; sections are contiguous and tall, so exactly one crosses it at a time — no "nearest heading" maths and no jitter. It observes the <em>sections</em>, not the headings. The mobile rail keeps the active pill in view with its own <code>scrollLeft</code> and <strong>never</strong> <code>scrollIntoView</code>, which would drag the page too.</p>
 
       <div class="ds-sub">header — 64px, not sticky (§3.1)</div>
       <div style="max-width:390px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden">
         <header class="shk-menu__bar">
-          <span class="shk-menu__logo"><img src="https://shishka.health/assets/logo-full-color.png" alt="Shishka Healthy Kitchen" style="height:36px;width:auto" /></span>
+          <span class="shk-menu__logo"><img src="https://shishka.health/assets/logo-full-color.png" alt="Shishka Healthy Kitchen" /></span>
           <span class="shk-menu__bar-right">
             <a class="shk-menu__status" href="#menu"><span class="shk-menu__dot" aria-hidden="true"></span>Open till <span class="num">18:30</span></a>
           </span>

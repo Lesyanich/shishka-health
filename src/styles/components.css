@@ -2341,16 +2341,27 @@ a.shk-ctile:active { transform: scale(0.98); }
   background: var(--bg-canvas);
 }
 
-/* ---- Header (§3.1 / §4.1) — 64px, and deliberately NOT sticky: the rail is
+/* ---- Header (§3.1 / §4.1) — 72px, and deliberately NOT sticky: the rail is
    the thing that has to stay, and two stacked sticky bars eat a quarter of a
    phone screen. ---- */
 .shk-menu__bar {
-  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  height: 72px; display: flex; align-items: center; justify-content: space-between;
   gap: var(--sp-3); padding-inline: var(--sp-4);
 }
-.shk-menu__logo { display: flex; align-items: center; }
-.shk-menu__logo img { height: 36px; width: auto; }
-.shk-menu__bar-right { display: flex; align-items: center; gap: var(--sp-2); }
+.shk-menu__logo { display: flex; align-items: center; flex: none; }
+.shk-menu__logo img {
+  /* The artwork carries ~4.8% of its height as transparent margin on every side;
+     the negative margin takes it back so the visible mark starts on the same
+     line as the title and the rest of the copy. */
+  --logo-h: clamp(40px, 13.4vw, 52px);
+  height: var(--logo-h); width: auto; max-width: none; flex: none;
+  margin-inline: calc(var(--logo-h) * -0.048);
+}
+.shk-menu__bar-right { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+/* On a phone the status gives way, not the logo: a long translation wraps to
+   two lines instead of squeezing the artwork. */
+.shk-menu__bar:not(.shk-menu__bar--wide) .shk-menu__status { white-space: normal; line-height: 1.25; min-width: 0; }
+.shk-menu__bar .shk-lang { flex: none; }
 
 .shk-menu__status {
   display: inline-flex; align-items: center; gap: 6px;
@@ -2672,8 +2683,13 @@ a.shk-ctile:active { transform: scale(0.98); }
 @media (min-width: 1024px) {
   .shk-menu { padding-bottom: var(--sp-10); }
 
-  .shk-menu__bar--wide { height: 84px; padding-inline: var(--sp-10); }
-  .shk-menu__bar--wide .shk-menu__logo img { height: 48px; }
+  /* Same cap and centring as .shk-menu__layout below: without it the logo stays
+     at the window edge on a wide monitor while the page sits in the middle. */
+  .shk-menu__bar--wide {
+    height: 112px; padding-inline: var(--sp-10);
+    width: 100%; max-width: 1440px; margin-inline: auto;
+  }
+  .shk-menu__bar--wide .shk-menu__logo img { --logo-h: 80px; }
   .shk-menu__bar-right { gap: var(--sp-5); }
 
   /* 220px nav | content | 320px order. Content is capped and centred; the two

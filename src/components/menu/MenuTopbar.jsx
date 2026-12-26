@@ -5,7 +5,7 @@ import { VENUE } from "../../lib/venue.js";
 import { t } from "../../i18n/index.js";
 
 /*
-  The menu page's header (SPEC.md §3.1 and §4.1) — 64 px on a phone, 84 px on a
+  The menu page's header (SPEC.md §3.1 and §4.1) — 72 px on a phone, 112 px on a
   desktop, and NOT sticky in either. The sticky thing on this page is the
   category rail: two stacked sticky bars would eat a quarter of a phone screen,
   and the logo is not what a guest needs pinned while they read 81 dishes.
