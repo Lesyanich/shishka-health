@@ -109,7 +109,7 @@ Rules:
 
 Flow: menu → dish sheet → cart. There is no home screen to go back to.
 
-1. Header, 64 px, not sticky: colour logo (36 px) left; right: "● Open till 18:30" (links to Visit us)
+1. Header, 72 px, not sticky: colour logo (up to 52 px) left; right: "● Open till 18:30" (links to Visit us)
    and EN / RU / TH switcher.
 2. Title "What are you craving?" ("craving" in accent red) + line
    "Clean · Ultra fresh · Nothing ultra-processed".
@@ -163,7 +163,7 @@ The whole menu is one scrolling page; categories follow each other. Same model a
 Layout: 84 px header full width; below it a grid `220px | 1fr | 320px`, gap 36 px, side padding 40 px,
 content max 1440 px, centred.
 
-1. Header: logo 48 px left; right: "● Open now · daily 9:30–18:30", "Rawai, Phuket" (map link),
+1. Header: logo 80 px, on the page grid's left edge; right: "● Open now · daily 9:30–18:30", "Rawai, Phuket" (map link),
    segmented EN / RU / TH.
 2. Left nav is sticky (`top: 24px`). Categories grouped EAT / DRINK / SWEET, **without counts**.
    Click smooth-scrolls to the section and updates the hash (`#wraps`).
