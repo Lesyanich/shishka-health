@@ -14,7 +14,7 @@
     highProtein  protein >= 30          (lib/dishFacts.js, the card badge's rule)
     lowCarb      carbs <= 20 g
     under150     the price the card shows <= ฿150
-    seafood      the dish carries allergen-fish or allergen-shellfish
+    seafood      a seafood tag, ingredient or bowl protein (lib/dishFacts.js)
 
   NUTRITION FILTERS APPLY TO FOOD ONLY (everything outside the DRINK group).
   Measured on the live menu: "Under 400 kcal" matches 54 dishes and 32 of them

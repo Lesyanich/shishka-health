@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "../../state/cart.jsx";
 import { IconButton } from "../primitives/IconButton.jsx";
-import { XIcon, BagIcon } from "../Icons.jsx";
+import { XIcon, BagIcon, WhatsAppIcon, LineIcon } from "../Icons.jsx";
 import { CalorieDonut } from "../nutrition/CalorieDonut.jsx";
 import { MacroBar } from "../nutrition/MacroBar.jsx";
 import { BenefitPills } from "../menu/BenefitPills.jsx";
 import { optimizedSrc } from "../../lib/img.js";
+import { lineOrderUrl, whatsappOrderUrl } from "../../lib/orderMessage.js";
 import { t, tp, LANG, DEFAULT_LANG } from "../../i18n/index.js";
 
 // The guest shows this screen to the cashier, who reads the POS in English. In
@@ -79,6 +80,7 @@ function Thumb({ src }) {
 function OrderLines({ cart, info, currency }) {
   return (
     <div className="shk-cart__scroll">
+      {cart.dropped && <p className="shk-cart__dropped" role="status">{t("cart.dropped")}</p>}
       <ul className="shk-cart__lines">
         {cart.lines.map((l) => (
           <li key={l.id} className="shk-cart__line">
@@ -161,6 +163,62 @@ function OrderLines({ cart, info, currency }) {
 }
 
 /*
+  Note, total, and the ways to hand the order over: send it on WhatsApp or LINE, or
+  show this screen at the counter. Shared by the drawer and the panel, so desktop
+  guests can leave an allergy note too.
+
+  Both are plain links that open a chat with the order written out in English
+  (lib/orderMessage.js). LINE is phone only: its link does nothing in LINE for PC. The guest presses send there; the site sends
+  nothing and takes no payment.
+*/
+function OrderFoot({ cart, info, currency, panel = false }) {
+  const { note, setNote } = cart;
+  const lineUrl = panel ? null : lineOrderUrl(cart, currency);
+  const noteId = panel ? "shk-order-note-panel" : "shk-order-note";
+  return (
+    <footer className="shk-cart__foot">
+      <div className="shk-cart__comment">
+        <label htmlFor={noteId}>{t("cart.noteLabel")}</label>
+        <textarea
+          id={noteId}
+          className="shk-cart__comment-input"
+          rows={2}
+          placeholder={t("cart.notePlaceholder")}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </div>
+      <div className="shk-cart__total-row">
+        <span>{t("cart.total")}</span>
+        <span className="shk-cart__total-num num">{currency}{cart.total}</span>
+      </div>
+      {panel && info.calories > 0 && (
+        <div className="shk-cart__total-row shk-cart__total-row--kcal">
+          <span>{t("card.kcal")}</span>
+          <span className="num">{info.calories}</span>
+        </div>
+      )}
+      {lineUrl && <p className="shk-cart__send-label">{t("cart.sendOn")}</p>}
+      <div className="shk-cart__send">
+        {lineUrl && (
+          <a className="shk-cart__send-btn" href={lineUrl} target="_blank" rel="noopener noreferrer">
+            <LineIcon />
+            LINE
+          </a>
+        )}
+        <a className="shk-cart__send-btn" href={whatsappOrderUrl(cart, currency)} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon />
+          {lineUrl ? "WhatsApp" : t("cart.whatsapp")}
+        </a>
+      </div>
+      <p className="shk-cart__note">{t("cart.sendHint")}</p>
+      <p className="shk-cart__note">{note.trim() ? t("cart.payNoteWithNote") : t("cart.payNote")}</p>
+      <button type="button" className="shk-cart__clear" onClick={cart.clear}>{t("cart.clear")}</button>
+    </footer>
+  );
+}
+
+/*
   The order, in one of two placements (SPEC §5).
 
     variant="fab"    (default) the floating order bar + the drawer it opens.
@@ -176,7 +234,6 @@ function OrderLines({ cart, info, currency }) {
 export function Cart({ currency = "฿", variant = "fab" }) {
   const cart = useCart();
   const [open, setOpen] = useState(false);
-  const [note, setNote] = useState("");
   const [pulse, setPulse] = useState(false);
   const empty = cart.count === 0;
   const info = orderInfo(cart.lines);
@@ -210,25 +267,7 @@ export function Cart({ currency = "฿", variant = "fab" }) {
         ) : (
           <>
             <OrderLines cart={cart} info={info} currency={currency} />
-            <footer className="shk-cart__foot">
-              <div className="shk-cart__total-row">
-                <span>{t("cart.total")}</span>
-                <span className="shk-cart__total-num num">{currency}{cart.total}</span>
-              </div>
-              {info.calories > 0 && (
-                <div className="shk-cart__total-row shk-cart__total-row--kcal">
-                  <span>{t("card.kcal")}</span>
-                  <span className="num">{info.calories}</span>
-                </div>
-              )}
-              {/* §5 lists "Show at the counter" on the filled panel. It is an
-                  instruction, not a control — there is no online payment and
-                  nothing for a button to do, and a dead button is worse than a
-                  sentence that tells the guest what happens next. */}
-              <p className="shk-cart__counter">{t("cart.showAtCounter")}</p>
-              <p className="shk-cart__note">{t("cart.payNote")}</p>
-              <button type="button" className="shk-cart__clear" onClick={cart.clear}>{t("cart.clear")}</button>
-            </footer>
+            <OrderFoot cart={cart} info={info} currency={currency} panel />
           </>
         )}
       </aside>
@@ -279,25 +318,7 @@ export function Cart({ currency = "฿", variant = "fab" }) {
             {!empty && (<>
               <OrderLines cart={cart} info={info} currency={currency} />
 
-              <footer className="shk-cart__foot">
-                <div className="shk-cart__comment">
-                  <label htmlFor="shk-order-note">{t("cart.noteLabel")}</label>
-                  <textarea
-                    id="shk-order-note"
-                    className="shk-cart__comment-input"
-                    rows={2}
-                    placeholder={t("cart.notePlaceholder")}
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                  />
-                </div>
-                <div className="shk-cart__total-row">
-                  <span>{t("cart.total")}</span>
-                  <span className="shk-cart__total-num num">{currency}{cart.total}</span>
-                </div>
-                <p className="shk-cart__note">{note.trim() ? t("cart.payNoteWithNote") : t("cart.payNote")}</p>
-                <button type="button" className="shk-cart__clear" onClick={cart.clear}>{t("cart.clear")}</button>
-              </footer>
+              <OrderFoot cart={cart} info={info} currency={currency} />
             </>)}
           </aside>
         </div>

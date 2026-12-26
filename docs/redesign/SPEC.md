@@ -192,7 +192,7 @@ has a live demo of each): `KcalSeal`, `DishCard` variants, `CategoryTile`, segme
 | `CategoryTabs` | exists | default rail (now also the sticky category nav), segmented (subcategories) | selected (royal-green fill), default | 40 px, container `--surface-2`, pill |
 | `FilterChip` | exists | — | off, on (`--green-100` fill, royal-green border) | 36–40 px |
 | Order bar (mobile) | `Cart` FAB | — | empty ("Your order · Empty"), filled ("N items · ฿X"), pulse on add | 58 px pill, royal-green |
-| Order panel (desktop) | `Cart` | — | empty (icon + "Tap + on any dish…"), filled (list, total ฿ and kcal, "Show at the counter") | 320 px, radius 26 |
+| Order panel (desktop) | `Cart` | — | empty (icon + "Tap + on any dish…"), filled (list, total ฿ and kcal, note, "Send on WhatsApp") | 320 px, radius 26 |
 | `DishDialog` → sheet | exists | — | open, closing (swipe), qty 1–20 | see §3 |
 | `CategoryTile` | **built, not mounted** | featured, regular, row, soon | — | held for a tile home once category photos exist |
 
@@ -316,7 +316,7 @@ translator before PR 3 puts these in front of a guest.**
 Strings: What are you craving? · Clean · Ultra fresh · Nothing ultra-processed · EAT · DRINK · SWEET ·
 COMING SOON · Open till 18:30 / Open now · daily 9:30–18:30 / Closed · opens 9:30 · Your order · Empty /
 N items · "Nothing here yet. Tap + on any dish. Then show this list at the counter — we cook it fresh." ·
-Add to order · ฿X · Show at the counter · Get directions · High protein ·
+Add to order · ฿X · Send on WhatsApp · Get directions · High protein ·
 Filters: Under 400 kcal · High protein · Low carb · Under ฿150 · With seafood
 
 ## 9. Work plan

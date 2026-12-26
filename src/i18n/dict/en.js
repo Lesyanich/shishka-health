@@ -118,7 +118,6 @@ export default {
   "order.empty": "Your order · Empty",
   "order.filled.one": "{n} item · {total}",
   "order.filled.other": "{n} items · {total}",
-  "cart.showAtCounter": "Show at the counter",
   "cart.emptyHint": "Nothing here yet. Tap + on any dish. Then show this list at the counter — we cook it fresh.",
 
   // dish sheet (§3): the pinned bottom bar with the quantity stepper
@@ -250,5 +249,10 @@ export default {
   "cart.total": "Total",
   "cart.payNote": "Pay at the counter — no online payment. Show this total to our team.",
   "cart.payNoteWithNote": "Pay at the counter — no online payment. Show this total and note to our team.",
+  "cart.whatsapp": "Send on WhatsApp",
+  "cart.sendOn": "Send your order on",
+  "cart.sendHint": "Opens the chat with your order written out. Nothing is sent until you press send.",
+  "cart.dropped": "Something in your order is no longer available, so we removed it.",
+  "build.optional": "optional",
   "cart.clear": "Clear order",
 };

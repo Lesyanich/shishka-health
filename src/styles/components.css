@@ -1565,6 +1565,26 @@ button.shk-seal:active { transform: scale(0.93); }
 .shk-cart__foot { padding: var(--space-5); border-top: var(--border-width) solid var(--border-subtle); display: flex; flex-direction: column; gap: var(--space-3); }
 .shk-cart__total-row { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--font-display); font-size: var(--text-lg); color: var(--text-strong); font-feature-settings: var(--num-feature); }
 .shk-cart__note { font-size: var(--text-xs); color: var(--text-mute); }
+/* Short phones: keep at least one dish in view above the footer, and let the whole
+   drawer scroll instead. */
+@media (max-height: 700px) {
+  .shk-cart { overflow-y: auto; }
+  .shk-cart__scroll { flex: none; }
+  .shk-cart__foot { flex: none; }
+}
+/* Send on WhatsApp / LINE: the order's real action. Solid royal green with cream
+   text rather than either app's own green, which fails contrast with light text. */
+.shk-cart__send-label { font-size: var(--text-sm); font-weight: var(--fw-bold); }
+.shk-cart__send { display: flex; gap: var(--sp-3); }
+.shk-cart__send-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 52px; padding: 0 var(--sp-2); border-radius: var(--radius-pill);
+  background: var(--royal-green); color: var(--cream-50);
+  font-weight: var(--fw-bold); text-decoration: none;
+}
+.shk-cart__send-btn svg { flex: none; }
+.shk-cart__send-btn:hover { text-decoration: none; opacity: .92; }
+.shk-cart__dropped { font-size: var(--text-sm); color: var(--accent); }
 .shk-cart__clear { align-self: flex-start; background: none; border: none; cursor: pointer; color: var(--text-mute); font-size: var(--text-sm); padding: 0; text-decoration: underline; }
 /* Order note / comments field (before paying) */
 .shk-cart__comment { display: flex; flex-direction: column; gap: 6px; }
@@ -2885,9 +2905,6 @@ a.shk-ctile:active { transform: scale(0.98); }
 .shk-cart__total-row--kcal {
   font-size: var(--text-sm); font-family: var(--font-body);
   color: var(--text-muted); font-weight: var(--fw-semibold);
-}
-.shk-cart__counter {
-  font-size: var(--text-sm); font-weight: var(--fw-bold); color: var(--text-strong);
 }
 
 /* ===========================================================================
