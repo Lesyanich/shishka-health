@@ -1582,8 +1582,24 @@ button.shk-seal:active { transform: scale(0.93); }
   background: var(--royal-green); color: var(--cream-50);
   font-weight: var(--fw-bold); text-decoration: none;
 }
+button.shk-cart__send-btn { border: none; cursor: pointer; font-family: inherit; font-size: var(--text-md); flex: none; width: 100%; }
+.shk-cart__send-btn:disabled { opacity: .45; cursor: not-allowed; }
 .shk-cart__send-btn svg { flex: none; }
 .shk-cart__send-btn:hover { text-decoration: none; opacity: .92; }
+/* A guest who scanned a table code: table picker, and the order already sent. */
+.shk-cart__table { display: flex; flex-direction: column; gap: var(--space-2); }
+.shk-cart__table label { font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.shk-cart__table-pick {
+  width: 100%; min-height: 48px; padding: 0 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong); background: #fff; color: var(--text-strong);
+  font-family: inherit; font-size: 16px; font-weight: var(--fw-bold);
+}
+.shk-cart__sent {
+  display: flex; flex-direction: column; gap: 2px; margin: var(--space-4) var(--space-5) 0;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--royal-green); color: var(--cream-50); font-size: var(--text-sm);
+}
+.shk-cart__sent strong { font-size: var(--text-md); }
 .shk-cart__dropped { font-size: var(--text-sm); color: var(--accent); }
 .shk-cart__clear { align-self: flex-start; background: none; border: none; cursor: pointer; color: var(--text-mute); font-size: var(--text-sm); padding: 0; text-decoration: underline; }
 /* Order note / comments field (before paying) */
