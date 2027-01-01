@@ -74,6 +74,7 @@ export function MenuSection({ section, domId, wide, addedIds, onOpen, onQuickAdd
   const card = (dish, v) => (
     <DishCard
       key={dish.id}
+      dishId={dish.id}
       variant={v}
       data-code={dish.product_code}
       name={dish.name}

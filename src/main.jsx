@@ -4,6 +4,7 @@ import "./styles/index.css";
 import App from "./App.jsx";
 import MenuBoard from "./components/board/MenuBoard.jsx";
 import { CartProvider } from "./state/cart.jsx";
+import { ReviewsProvider } from "./state/reviews.jsx";
 import { SlicerProvider } from "./state/slicer.jsx";
 import { applyDocumentLang, redirectToPreferredLang } from "./i18n/index.js";
 
@@ -17,7 +18,7 @@ const isBoard = window.location.pathname.replace(/\/+$/, "") === "/board";
 /* Splash gate removed: visitors land straight on the menu — the hero carries
    the brand statement. (Landing splash component/styles deleted 2026-06-12.) */
 function Root() {
-  return isBoard ? <MenuBoard /> : <App />;
+  return isBoard ? <MenuBoard /> : <ReviewsProvider><App /></ReviewsProvider>;
 }
 
 /* Language lives in the URL (/ru …). A guest who explicitly chose a language

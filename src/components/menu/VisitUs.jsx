@@ -1,6 +1,7 @@
 import { MapPinIcon, ClockIcon } from "../Icons.jsx";
 import { VENUE } from "../../lib/venue.js";
 import { parseHours } from "../../lib/hours.js";
+import { useReviews } from "../../state/reviews.jsx";
 import { t } from "../../i18n/index.js";
 
 /*
@@ -15,6 +16,7 @@ import { t } from "../../i18n/index.js";
   the map link are facts, not copy (lib/venue.js).
 */
 export function VisitUs({ cta, wide = false }) {
+  const { ratings, setFormOpen } = useReviews();
   const hours = parseHours(cta?.hoursTime);
   const instagram = cta?.instagramUrl || VENUE.instagram;
 
@@ -73,6 +75,11 @@ export function VisitUs({ cta, wide = false }) {
           >
             TikTok
           </a>
+        )}
+        {ratings && (
+          <button type="button" className="shk-menu__visit-link" onClick={() => setFormOpen(true)}>
+            {t("review.open")}
+          </button>
         )}
         <a
           className="shk-menu__visit-link"

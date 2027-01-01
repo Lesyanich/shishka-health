@@ -3,6 +3,7 @@ import { useMenu } from "./hooks/useMenu.js";
 import { useWide } from "./hooks/useWide.js";
 import { MenuPage } from "./components/menu/MenuPage.jsx";
 import { DishDialog } from "./components/menu/DishDialog.jsx";
+import { ReviewForm } from "./components/reviews/ReviewForm.jsx";
 import { FilterPanel } from "./components/filters/FilterPanel.jsx";
 import { FruitFall } from "./components/menu/FruitFall.jsx";
 import { SliceScore } from "./components/menu/SliceScore.jsx";
@@ -11,6 +12,7 @@ import { assignDishSlugs, buildSections } from "./lib/menuSections.js";
 import { applyQuickFilters } from "./lib/quickFilters.js";
 import { buildDietOptions, dishPasses } from "./lib/dishFilters.js";
 import { useCart } from "./state/cart.jsx";
+import { useReviews } from "./state/reviews.jsx";
 
 /*
   The app shell.
@@ -29,6 +31,7 @@ import { useCart } from "./state/cart.jsx";
 export default function App() {
   const { data, loading, error } = useMenu();
   const cart = useCart();
+  const reviews = useReviews();
   const wide = useWide();
 
   const [selected, setSelected] = useState(null);
@@ -240,6 +243,10 @@ export default function App() {
         sheet={!wide}
         dish={selected}
         onClose={closeDish}
+        onRate={() => {
+          closeDish();
+          reviews.setFormOpen(true);
+        }}
         onShare={selected ? () => handleShare(selected) : undefined}
         onAdd={
           selected && !selected.comingSoon && selected.price != null
@@ -254,6 +261,8 @@ export default function App() {
             : undefined
         }
       />
+
+      {reviews.formOpen && <ReviewForm dishes={dishes} onClose={() => reviews.setFormOpen(false)} />}
     </>
   );
 }
