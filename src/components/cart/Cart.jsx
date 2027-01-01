@@ -7,6 +7,8 @@ import { MacroBar } from "../nutrition/MacroBar.jsx";
 import { BenefitPills } from "../menu/BenefitPills.jsx";
 import { optimizedSrc } from "../../lib/img.js";
 import { lineOrderUrl, whatsappOrderUrl } from "../../lib/orderMessage.js";
+import { useTableOrder } from "../../state/tableOrder.jsx";
+import { TableOrderSend, TableOrderSent, sentState } from "./TableOrder.jsx";
 import { t, tp, LANG, DEFAULT_LANG } from "../../i18n/index.js";
 
 // The guest shows this screen to the cashier, who reads the POS in English. In
@@ -173,6 +175,7 @@ function OrderLines({ cart, info, currency }) {
 */
 function OrderFoot({ cart, info, currency, panel = false }) {
   const { note, setNote } = cart;
+  const { seated } = useTableOrder();
   const lineUrl = panel ? null : lineOrderUrl(cart, currency);
   const noteId = panel ? "shk-order-note-panel" : "shk-order-note";
   return (
@@ -198,21 +201,27 @@ function OrderFoot({ cart, info, currency, panel = false }) {
           <span className="num">{info.calories}</span>
         </div>
       )}
-      {lineUrl && <p className="shk-cart__send-label">{t("cart.sendOn")}</p>}
-      <div className="shk-cart__send">
-        {lineUrl && (
-          <a className="shk-cart__send-btn" href={lineUrl} target="_blank" rel="noopener noreferrer">
-            <LineIcon />
-            LINE
-          </a>
-        )}
-        <a className="shk-cart__send-btn" href={whatsappOrderUrl(cart, currency)} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon />
-          {lineUrl ? "WhatsApp" : t("cart.whatsapp")}
-        </a>
-      </div>
-      <p className="shk-cart__note">{t("cart.sendHint")}</p>
-      <p className="shk-cart__note">{note.trim() ? t("cart.payNoteWithNote") : t("cart.payNote")}</p>
+      {seated ? (
+        <TableOrderSend cart={cart} panel={panel} />
+      ) : (
+        <>
+          {lineUrl && <p className="shk-cart__send-label">{t("cart.sendOn")}</p>}
+          <div className="shk-cart__send">
+            {lineUrl && (
+              <a className="shk-cart__send-btn" href={lineUrl} target="_blank" rel="noopener noreferrer">
+                <LineIcon />
+                LINE
+              </a>
+            )}
+            <a className="shk-cart__send-btn" href={whatsappOrderUrl(cart, currency)} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              {lineUrl ? "WhatsApp" : t("cart.whatsapp")}
+            </a>
+          </div>
+          <p className="shk-cart__note">{t("cart.sendHint")}</p>
+          <p className="shk-cart__note">{note.trim() ? t("cart.payNoteWithNote") : t("cart.payNote")}</p>
+        </>
+      )}
       <button type="button" className="shk-cart__clear" onClick={cart.clear}>{t("cart.clear")}</button>
     </footer>
   );
@@ -236,6 +245,7 @@ export function Cart({ currency = "฿", variant = "fab" }) {
   const [open, setOpen] = useState(false);
   const [pulse, setPulse] = useState(false);
   const empty = cart.count === 0;
+  const { sent } = useTableOrder();
   const info = orderInfo(cart.lines);
 
   // Pulse on a RISING count only: removing a line is not something to celebrate,
@@ -259,10 +269,11 @@ export function Cart({ currency = "฿", variant = "fab" }) {
           {!empty && <span className="shk-cart__head-total num">{currency}{cart.total}</span>}
         </header>
 
+        <TableOrderSent currency={currency} />
         {empty ? (
           <div className="shk-cart__empty">
             <span className="shk-cart__empty-icon"><BagIcon /></span>
-            <p className="shk-cart__empty-sub">{t("cart.emptyHint")}</p>
+            {!sent && <p className="shk-cart__empty-sub">{t("cart.emptyHint")}</p>}
           </div>
         ) : (
           <>
@@ -281,11 +292,11 @@ export function Cart({ currency = "฿", variant = "fab" }) {
           type="button"
           className={`shk-orderfab ${empty ? "shk-orderfab--empty" : ""}${pulse ? " is-pulse" : ""}`}
           onClick={() => setOpen(true)}
-          aria-label={empty ? t("cart.start") : t("cart.viewAria", { n: cart.count, total: `${currency}${cart.total}` })}
+          aria-label={empty ? (sent ? t(`table.bar.${sentState(sent)}`, { code: sent.code }) : t("cart.start")) : t("cart.viewAria", { n: cart.count, total: `${currency}${cart.total}` })}
         >
           <span className="shk-orderfab__icon"><BagIcon /></span>
           {empty ? (
-            <span className="shk-orderfab__label">{t("order.empty")}</span>
+            <span className="shk-orderfab__label">{sent ? t(`table.bar.${sentState(sent)}`, { code: sent.code }) : t("order.empty")}</span>
           ) : (
             <span className="shk-orderfab__label">
               {tp("order.filled", cart.count, { total: `${currency}${cart.total}` })}
@@ -304,11 +315,16 @@ export function Cart({ currency = "฿", variant = "fab" }) {
               </IconButton>
             </header>
 
+            <TableOrderSent currency={currency} />
             {empty && (
               <div className="shk-cart__empty">
-                <span className="shk-cart__empty-icon"><BagIcon /></span>
-                <p className="shk-cart__empty-title">{t("cart.emptyTitle")}</p>
-                <p className="shk-cart__empty-sub">{t("cart.emptyHint")}</p>
+                {!sent && (
+                  <>
+                    <span className="shk-cart__empty-icon"><BagIcon /></span>
+                    <p className="shk-cart__empty-title">{t("cart.emptyTitle")}</p>
+                    <p className="shk-cart__empty-sub">{t("cart.emptyHint")}</p>
+                  </>
+                )}
                 <button type="button" className="shk-cart__empty-btn" onClick={() => setOpen(false)}>
                   {t("cart.browse")}
                 </button>

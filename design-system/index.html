@@ -1271,6 +1271,18 @@ capping the longest edge instead would have starved it to ~310px wide and left i
       <p class="ds-lead">Once the basket holds a line (<code>.shk-cart:has(.shk-cart__lines)</code>) it takes the "in your order" language of the red Order button: a <code>--selected-wash</code> sheet, a 6px <code>--selected</code> strip along the top, title and total in <code>--selected-ink</code>, red-tinted borders and controls. Empty, it stays cream — so the always-visible desktop panel is not pink before anything is chosen. (CEO 2026-11-28.)</p>
       <p class="ds-lead"><code>shk-cart__en</code> — on a non-English page every order line (and each chosen option) carries its English original in muted small text, because the guest shows this screen to a cashier who reads the POS in English. Not rendered on the English site.</p>
       <p class="ds-lead"><code>shk-cart__send-btn</code> — the order's real action: plain links to a LINE or WhatsApp chat with the order written out in English; the guest presses send there. LINE shows on phones only (its link does nothing in LINE for PC) and only once <code>VENUE.lineId</code> is set; alone, WhatsApp takes the full width and reads "Send on WhatsApp". Royal green, not either app's own green, which fails contrast with light text. <code>shk-cart__dropped</code> is the red line above the order when a restored dish is off the menu now. The order and its note survive a refresh and a language switch for 12 hours, on the guest's own device.</p>
+      <div class="shk-cart" style="position:static;width:min(100%,380px);height:auto;padding-bottom:var(--space-5)">
+        <div class="shk-cart__sent"><strong>Order #042, table 4</strong><span>Sent. Waiting for our team to confirm.</span></div>
+        <div class="shk-cart__foot">
+          <div class="shk-cart__table">
+            <label for="ds-table">Your table</label>
+            <select id="ds-table" class="shk-cart__table-pick"><option>4</option><option>5</option></select>
+            <button type="button" class="shk-cart__send-btn">Send order</button>
+            <p class="shk-cart__note">You order here and pay at the counter.</p>
+          </div>
+        </div>
+      </div>
+      <p class="ds-lead"><code>shk-cart__table</code> and <code>shk-cart__sent</code> (src/components/cart/TableOrder.jsx) — only for a guest who scanned a table code (<code>?table=4</code>). The picker and "Send order" replace the chat buttons; the green card shows the order already sent and the shop's answer. Everyone else sees the usual footer.</p>
     </section>
 
     <!-- ═══════════ MENU ROWS ═══════════ -->

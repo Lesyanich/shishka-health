@@ -4,6 +4,7 @@ import "./styles/index.css";
 import App from "./App.jsx";
 import MenuBoard from "./components/board/MenuBoard.jsx";
 import { CartProvider } from "./state/cart.jsx";
+import { TableOrderProvider } from "./state/tableOrder.jsx";
 import { SlicerProvider } from "./state/slicer.jsx";
 import { applyDocumentLang, redirectToPreferredLang } from "./i18n/index.js";
 
@@ -29,11 +30,13 @@ applyDocumentLang();
 if (!redirecting) createRoot(document.getElementById("root")).render(
   <StrictMode>
     <CartProvider>
+      <TableOrderProvider>
       {/* The slice counter is self-contained — it feeds nothing but its own
           readout, and deliberately does not touch the order. */}
       <SlicerProvider>
         <Root />
       </SlicerProvider>
+      </TableOrderProvider>
     </CartProvider>
   </StrictMode>
 );
