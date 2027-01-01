@@ -22,4 +22,10 @@ export const VENUE = {
   locality: "Rawai, Phuket",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=SHiSHKA+Healthy+Kitchen+Rawai+Phuket",
   instagram: "https://www.instagram.com/shishka_healthy_kitchen",
+  // Google's "write a review" form for our listing. Same place id as
+  // public/review-go.html (the sticker QR); if one changes, change both. Not a link
+  // to /r: that page counts sticker scans, and site clicks would skew the count.
+  googleReview: "https://search.google.com/local/writereview?placeid=ChIJe3f6Su4pUDARs3vXOqWIJpw",
+  // TikTok page URL. Empty hides the link.
+  tiktok: "",
 };

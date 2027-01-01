@@ -214,6 +214,7 @@ export default {
   "visit.title": "Приходите к нам",
   "visit.hours": "Открыто ежедневно",
   "visit.directions": "Как добраться",
+  "visit.googleReview": "Оцените нас в Google",
   "order.empty": "Ваш заказ · пусто",
   "order.filled.one": "{n} позиция · {total}",
   "order.filled.few": "{n} позиции · {total}",

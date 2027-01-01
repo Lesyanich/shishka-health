@@ -209,6 +209,7 @@ export default {
   "visit.title": "แวะมาหาเรา",
   "visit.hours": "เปิดทุกวัน",
   "visit.directions": "ดูเส้นทาง",
+  "visit.googleReview": "ให้คะแนนเราบน Google",
   "order.empty": "ออเดอร์ของคุณ · ว่าง",
   "order.filled.other": "{n} รายการ · {total}",
   "cart.showAtCounter": "แสดงที่เคาน์เตอร์",

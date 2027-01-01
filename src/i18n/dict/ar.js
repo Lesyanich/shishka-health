@@ -224,6 +224,7 @@ export default {
   "visit.title": "زورونا",
   "visit.hours": "مفتوح يوميًا",
   "visit.directions": "احصل على الاتجاهات",
+  "visit.googleReview": "قيّمونا على Google",
   "order.empty": "طلبك · فارغ",
   "order.filled.one": "صنف واحد · {total}",
   "order.filled.two": "صنفان · {total}",

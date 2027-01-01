@@ -2645,7 +2645,7 @@ a.shk-ctile:active { transform: scale(0.98); }
 .shk-menu__visit-row svg { flex: none; margin-top: 2px; color: var(--text-muted); }
 .shk-menu__visit-addr { line-height: 1.45; }
 .shk-menu__visit-acts {
-  display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-4); margin-top: var(--sp-4);
 }
 .shk-menu__visit-btn {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-5);

@@ -4,7 +4,8 @@ import { parseHours } from "../../lib/hours.js";
 import { t } from "../../i18n/index.js";
 
 /*
-  "Visit us" (SPEC.md §3.8 / §4.6) — hours, address, directions, Instagram.
+  "Visit us" (SPEC.md §3.8 / §4.6) — hours, address, directions, Instagram,
+  TikTok (hidden until its URL is set) and the Google review form.
 
   The end of the mobile page and the foot of the desktop right column are the
   same block. It is also what the header's status links to, which is why it
@@ -62,6 +63,24 @@ export function VisitUs({ cta, wide = false }) {
           rel="noopener noreferrer"
         >
           Instagram
+        </a>
+        {VENUE.tiktok && (
+          <a
+            className="shk-menu__visit-link"
+            href={VENUE.tiktok}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TikTok
+          </a>
+        )}
+        <a
+          className="shk-menu__visit-link"
+          href={VENUE.googleReview}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("visit.googleReview")}
         </a>
       </div>
     </section>

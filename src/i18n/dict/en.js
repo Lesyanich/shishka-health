@@ -113,6 +113,7 @@ export default {
   "visit.title": "Visit us",
   "visit.hours": "Open daily",
   "visit.directions": "Get directions",
+  "visit.googleReview": "Rate us on Google",
 
   // order bar + desktop order panel (§5, §8)
   "order.empty": "Your order · Empty",
