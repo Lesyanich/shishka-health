@@ -5,6 +5,7 @@ import { Badge } from "../primitives/Badge.jsx";
 import { IconButton } from "../primitives/IconButton.jsx";
 import { ModifierBuilder } from "./ModifierBuilder.jsx";
 import { BenefitPills } from "./BenefitPills.jsx";
+import { DishReviews } from "../reviews/DishReviews.jsx";
 import { XIcon, ShareIcon, ClockIcon, PlusIcon, MinusIcon } from "../Icons.jsx";
 import { DISH_PHOTO_QUALITY, optimizedSrc } from "../../lib/img.js";
 import { t, unit } from "../../i18n/index.js";
@@ -29,7 +30,7 @@ import { t, unit } from "../../i18n/index.js";
   with a quantity stepper. Desktop never passes it — above 1024 px there is no
   dish pop-up at all (§4.5), the full card carries everything inline.
 */
-export function DishDialog({ open, onClose, dish, onShare, onAdd, sheet = false }) {
+export function DishDialog({ open, onClose, dish, onShare, onAdd, onRate, sheet = false }) {
   const dialogRef = useRef(null);
   // Quantity for the pinned bar. Reset per dish, never per render, so a
   // re-render while the guest is on 3 does not snap it back to 1.
@@ -278,6 +279,8 @@ export function DishDialog({ open, onClose, dish, onShare, onAdd, sheet = false 
               <p className="shk-dlg__ingredients">{ingredients}</p>
             </div>
           )}
+
+          <DishReviews dishId={dish.id} onRate={onRate} />
 
           <p className="shk-dlg__disclaimer">
             {t("dlg.disclaimer")}

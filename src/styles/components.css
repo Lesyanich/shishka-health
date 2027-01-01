@@ -2645,7 +2645,7 @@ a.shk-ctile:active { transform: scale(0.98); }
 .shk-menu__visit-row svg { flex: none; margin-top: 2px; color: var(--text-muted); }
 .shk-menu__visit-addr { line-height: 1.45; }
 .shk-menu__visit-acts {
-  display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-4); margin-top: var(--sp-4);
 }
 .shk-menu__visit-btn {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-5);
@@ -2658,6 +2658,61 @@ a.shk-ctile:active { transform: scale(0.98); }
   display: inline-flex; align-items: center; min-height: 44px;
   font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--accent);
 }
+
+button.shk-menu__visit-link { padding: 0; border: 0; background: none; cursor: pointer; font-family: inherit; }
+
+/* ---- Ratings and comments ------------------------------------------------ */
+.shk-rating {
+  display: inline-flex; align-items: center; gap: 3px; margin-top: 2px;
+  font-size: 13px; font-weight: var(--fw-bold); color: var(--text-strong);
+}
+.shk-rating svg, .shk-stars svg { fill: currentColor; }
+.shk-rating svg.is-empty { fill: none; opacity: .5; }
+.shk-rating small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.shk-dish--showcase .shk-rating, .shk-dish--showcase .shk-rating small { color: inherit; }
+
+.shk-reviews__none { font-size: var(--text-sm); color: var(--text-muted); }
+.shk-reviews__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; }
+.shk-reviews__list li { padding: var(--sp-3) 0; border-top: 1px solid var(--border-subtle); }
+.shk-reviews__list p { margin: 2px 0; font-size: var(--text-sm); color: var(--text-body); overflow-wrap: anywhere; }
+.shk-reviews__list small { color: var(--text-muted); }
+.shk-reviews__rate {
+  min-height: 44px; margin-top: var(--sp-2); padding: 0 var(--sp-5); cursor: pointer;
+  border: 1.5px solid var(--royal-green); border-radius: var(--radius-pill); background: none;
+  font: inherit; font-size: var(--text-sm); font-weight: var(--fw-bold); color: var(--text-strong);
+}
+
+.shk-review { max-width: 480px; }
+.shk-review__head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-5) 0;
+}
+.shk-review__head h2 { font-size: 22px; font-weight: var(--fw-display); }
+.shk-review__body {
+  display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-6);
+  font-size: var(--text-sm); color: var(--text-body);
+}
+.shk-review__body > label { display: flex; flex-direction: column; gap: 6px; font-weight: var(--fw-semibold); }
+/* 16px: a smaller field makes iOS zoom the page on focus. */
+.shk-review input:not([type="radio"]), .shk-review textarea {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-strong);
+  border-radius: 14px; background: var(--bg-surface); font: inherit; font-size: 16px; font-weight: 400;
+  color: var(--text-strong); resize: vertical;
+}
+.shk-review__dish { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--border-subtle); }
+.shk-review__problem { font-weight: var(--fw-semibold); color: var(--accent); }
+.shk-review__fine { color: var(--text-muted); }
+.shk-review__google { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+.shk-stars { display: flex; margin: 0; padding: 0; border: 0; }
+.shk-stars__legend { padding: 0; font-size: var(--text-base); font-weight: var(--fw-bold); color: var(--text-strong); }
+.shk-stars label {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px;
+  margin-inline-start: -7px; margin-inline-end: 7px; cursor: pointer; color: var(--text-strong);
+}
+.shk-stars label:not(.is-on) svg { fill: none; opacity: .5; }
+.shk-stars input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.shk-stars label:focus-within { outline: 2px solid var(--royal-green); outline-offset: -4px; border-radius: 12px; }
 
 /* ---- Desktop left nav (§4.2) — the same nav as the rail, stood on its end.
    Hidden under 1024px, where the rail has the job. ---- */

@@ -145,7 +145,7 @@ Flow: menu → dish sheet → cart. There is no home screen to go back to.
      no allergen exclusion anywhere on the site — the dish dialog's generic disclaimer ("tell our team
      about any allergy") is the only allergen language left. A "Suitable for" section would appear in the
      sheet if the menu were ever given dietary tags, which is itself the CEO's call (#75).
-8. Visit us block at the end: hours, address, Directions, Instagram.
+8. Visit us block at the end: hours, address, Directions, Instagram, TikTok (once its URL is set), Rate us on Google.
 9. Order bar floats at the bottom of every screen (16 px side inset, 20 px + safe-area bottom).
 
 Dish sheet (`DishDialog` on mobile)

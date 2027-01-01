@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { DietTag } from "../filters/DietTag.jsx";
 import { Badge } from "../primitives/Badge.jsx";
 import { StarIcon, PlusIcon, CheckIcon } from "../Icons.jsx";
+import { DishRating } from "../reviews/DishRating.jsx";
 import { PriceSeal } from "./PriceSeal.jsx";
 import { KcalSeal } from "./KcalSeal.jsx";
 import { DISH_PHOTO_QUALITY, optimizedSrc } from "../../lib/img.js";
@@ -57,6 +58,7 @@ export function DishCard({ variant = "legacy", ...props }) {
 /* ------------------------------------------------------------ redesign card */
 
 function DishCardNext({
+  dishId,
   name,
   nameLocal = null,
   description,
@@ -190,6 +192,7 @@ function DishCardNext({
           {/* The guest's language, small and light, under the English name. Not part of
               the heading: the accessible name of the open button stays the English one. */}
           {nameLocal && <span className="shk-dish__sub">{nameLocal}</span>}
+          <DishRating dishId={dishId} />
         </div>
         {/* Price lives on the stamp now. The list row has no stamp (hidden in CSS),
             so it keeps the price here; the compact grid shows kcal in its place. */}
